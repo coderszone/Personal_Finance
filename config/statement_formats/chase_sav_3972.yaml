@@ -1,0 +1,54 @@
+id: chase_sav_3972
+description: >
+  Chase Savings account (3972) CSV export.
+  Uses Details column (DEBIT/CREDIT) as the source of truth
+  for determining transaction sign.
+
+file:
+  type: csv
+  header_row: 0
+  delimiter: ","
+  encoding: "utf-8"
+
+columns:
+  direction: "Details"          # DEBIT / CREDIT
+  date: "Posting Date"
+  description: "Description"
+  amount: "Amount"
+  balance: "Balance"
+  reference: "Check or Slip #"
+  txn_type: "Type"
+
+amount_logic:
+  mode: direction_column
+  direction_column: "Details"
+  credit_values:
+    - "CREDIT"
+  debit_values:
+    - "DEBIT"
+  apply_abs_before_sign: true   # amount = sign * abs(amount)
+
+parsing:
+  date:
+    formats:
+      - "%m/%d/%y"     # 12/26/25
+      - "%m/%d/%Y"     # 12/26/2025    
+    day_first: false
+  number:
+    thousands_sep: ","
+    decimal_sep: "."
+    currency_symbols:
+      - "$"
+      - "USD"
+    parentheses_negative: true
+    strip_whitespace: true
+
+currency:
+  default: "USD"
+
+row_rules:
+  skip_if_all_null: true
+  skip_if_description_matches:
+    - "^Beginning Balance"
+    - "^Ending Balance"
+    - "^Account Number"

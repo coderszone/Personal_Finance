@@ -1,0 +1,51 @@
+id: chase_cc_3309
+description: >
+  Chase Credit Card statement (3309) CSV export.
+  Uses Type (Sale/Return) as the source of truth for sign. Falls back to Amount sign.
+
+file:
+  type: csv
+  header_row: 0
+  delimiter: ","
+  encoding: "utf-8"
+
+columns:
+  date: "Transaction Date"
+  posted_date: "Post Date"
+  description: "Description"
+  category_raw: "Category"
+  type: "Type"
+  amount: "Amount"
+  memo: "Memo"
+
+amount_logic:
+  mode: type_column
+  type_column: "Type"
+  normalize_type: upper         # loader should apply .strip().upper()
+  positive_values: ["RETURN"]
+  negative_values: ["SALE"]
+  apply_abs_before_sign: true
+  fallback: signed_amount
+
+parsing:
+  date:
+    formats:
+      - "%m/%d/%y"     # 12/26/25
+      - "%m/%d/%Y"     # 12/26/2025    
+    day_first: false
+  number:
+    thousands_sep: ","
+    decimal_sep: "."
+    currency_symbols: ["$", "USD"]
+    parentheses_negative: true
+    strip_whitespace: true
+
+currency:
+  default: "USD"
+
+row_rules:
+  skip_if_all_null: true
+  skip_if_description_matches:
+    - "^Beginning Balance"
+    - "^Ending Balance"
+    - "^Account Number"

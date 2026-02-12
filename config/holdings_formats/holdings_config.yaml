@@ -1,0 +1,59 @@
+format_id: holdings_config
+description: "Configuration for loading Holdings configuration tables from CSVs"
+
+file:
+  type: csv
+  encoding: utf-8
+  delimiter: ","
+
+normalization:
+  trim_whitespace: true
+  collapse_spaces: true
+  uppercase_names: true  # Applies to NAME columns
+
+tables:
+  holdings_type_config:
+    required_columns:
+      - "Type Name"
+    columns:
+      holdings_type_name: "Type Name"
+      holdings_type_desc: "Description"
+      notes: "Notes"
+    defaults: {}
+
+  holdings_class_config:
+    required_columns:
+      - "Class Name"
+    columns:
+      holdings_class_name: "Class Name"
+      holdings_class_desc: "Description"
+      notes: "Notes"
+    defaults: {}
+
+  holdings_events_config:
+    required_columns:
+      - "Event Name"
+    columns:
+      holdings_events_name: "Event Name"
+      holdings_event_desc: "Description"
+      event_calc_type: "Calc Type"
+      default_sign: "Default Sign"
+      notes: "Notes"
+    defaults: {}
+
+  holdings_type_class_event_config:
+    required_columns:
+      - "Type Name"
+      - "Class Name"
+      - "Event Name"
+    columns:
+      holdings_tce_config_name: "Rule Name"
+      holdings_type_name: "Type Name"
+      holdings_class_name: "Class Name"
+      holdings_events_name: "Event Name"
+      event_calc_type: "Calc Type"
+      default_sign: "Default Sign"
+      is_active: "Active"
+      notes: "Notes"
+    defaults:
+      is_active: "Y"

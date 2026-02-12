@@ -1,0 +1,56 @@
+{
+  "networth": [
+    {
+      "id": "624d508e-93ba-4363-8087-206d6b19fbcc",
+      "name": "RetirementOnly",
+      "payload": {
+        "excludedHoldings": [
+          "CHASE_CHK_2869",
+          "CHASE_SAV_3972",
+          "HDFC_NRE_6219",
+          "HDFC_NRO_6222",
+          "HSA_LEVI_7648",
+          "HSA_STANLEY_OPTUM_6771",
+          "ICICI_CHECKING_7514",
+          "CHARLESSCHWAB_DH",
+          "CHARLESSCHWAB_VJ",
+          "CHASE_BRKG_5633",
+          "ETRADE_7420",
+          "FIDELITY_LEVI_ESPP_0585",
+          "ROBHINHOOD_3496",
+          "CHASE_CC_3309",
+          "BLR_901_MORTGAGE_1",
+          "BRKG_LOAN_15Y",
+          "MH_154_MORTGAGE_1",
+          "BLR_APT_901",
+          "MH_HOUSE_154",
+          "MYS_HOUSE_306",
+          "BLR_PLOT_6040",
+          "MYS_PLOT_3040",
+          "BMWX1"
+        ]
+      }
+    },
+    {
+      "id": "0e99c339-2a7e-402d-b9dd-372d349df1da",
+      "name": "LiquidCash_NonRetirement",
+      "payload": {
+        "excludedHoldings": [
+          "FIDELITY_BRKG_1570",
+          "FIDELITY_ESIP_8201",
+          "FIDELITY_ROTH_4085",
+          "PRINCIPAL_ROTH_STANLEY_9236",
+          "BLR_APT_901",
+          "MH_HOUSE_154",
+          "MYS_HOUSE_306",
+          "BLR_PLOT_6040",
+          "MYS_PLOT_3040",
+          "BLR_901_MORTGAGE_1",
+          "BRKG_LOAN_15Y",
+          "MH_154_MORTGAGE_1",
+          "BMWX1"
+        ]
+      }
+    }
+  ]
+}

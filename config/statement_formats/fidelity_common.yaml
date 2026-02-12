@@ -1,0 +1,39 @@
+id: fidelity_common
+description: >
+  Fidelity Brokerage/Account statements (CSV).
+  Mappings: Run Date, Action, Amount ($), Cash Balance ($).
+
+file:
+  type: csv
+  header_row: 0
+
+columns:
+  date: "Run Date"
+  description: "Action"
+  amount: "Amount ($)"
+  balance: "Cash Balance ($)"
+
+amount_logic:
+  mode: signed_amount
+
+parsing:
+  date:
+    formats:
+      - "%m/%d/%y"     # 12/26/25
+      - "%m/%d/%Y"     # 12/26/2025 
+  number:
+    thousands_sep: ","
+    decimal_sep: "."
+    currency_symbols: []
+    parentheses_negative: true
+    strip_whitespace: true
+
+currency:
+  default: "USD"
+
+row_rules:
+  skip_if_all_null: true
+  skip_if_description_matches:
+    - "^B/F$"
+    - "^B/F\\b"
+    - "^BALANCE FORWARDED\\b"

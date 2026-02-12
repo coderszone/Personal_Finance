@@ -1,0 +1,45 @@
+id: hdfc_xls_common
+description: >
+  HDFC NRE/NRO account statement in Excel format.
+  Columns: Date, Narration, Chq./Ref.No., Value Dt, Withdrawal Amt., Deposit Amt., Closing Balance
+
+file:
+  type: excel
+  header_row: 0
+  # delimiter/encoding ignored for excel
+
+columns:
+  date: "Date"
+  description: "Narration"
+  credit: "Deposit Amt."
+  debit: "Withdrawal Amt."
+  balance: "Closing Balance"
+
+amount_logic:
+  mode: credit_debit
+  credit_column: "Deposit Amt."
+  debit_column: "Withdrawal Amt."
+  credit_minus_debit: true
+  empty_as_zero: true
+
+parsing:
+  date:
+    formats:
+      - "%d/%m/%y"     # 17/01/25
+      - "%d/%m/%Y"     # Fallback
+  number:
+    thousands_sep: ","
+    decimal_sep: "."
+    currency_symbols: []
+    parentheses_negative: true
+    strip_whitespace: true
+
+currency:
+  default: "INR"
+
+row_rules:
+  skip_if_all_null: true
+  skip_if_description_matches:
+    - "^B/F$"
+    - "^B/F\\b"
+    - "^BALANCE FORWARDED\\b"

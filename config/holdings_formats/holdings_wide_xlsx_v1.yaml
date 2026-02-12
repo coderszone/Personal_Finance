@@ -1,0 +1,11 @@
+format_id: sheetname_holdings_columns_events_xlsx_v1
+description: "Data provided in XLSX with multiple sheets. SheetName=HoldingsName. Columns=Events."
+file_type: "xlsx"
+required_columns:
+  - "Date"
+  - "CURRENCY"
+mapping:
+  date_column: "Date"
+  currency_column: "CURRENCY"
+  description_column: "DESCRIPTION"
+default_status: "PENDING"

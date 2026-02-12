@@ -1,0 +1,41 @@
+id: hsa_levi_7648
+description: >
+  HSA Levi account statement (CSV).
+  Mappings: Origination Date, Description, Amount, Balance.
+
+file:
+  type: csv
+  header_row: 0
+
+columns:
+  date: "Origination Date"
+  description: "Description"
+  amount: "Amount"
+  amount: "Amount"
+  # balance: "Balance"  # Disabled: contains non-numeric text 'View' in CSV
+
+amount_logic:
+  mode: signed_amount
+
+parsing:
+  date:
+    formats:
+      - "%m/%d/%y"     # 12/26/25
+      - "%m/%d/%Y"
+  number:
+    thousands_sep: ","
+    decimal_sep: "."
+    currency_symbols:
+      - "$"
+    parentheses_negative: true
+    strip_whitespace: true
+
+currency:
+  default: "USD"
+
+row_rules:
+  skip_if_all_null: true
+  skip_if_description_matches:
+    - "^B/F$"
+    - "^B/F\\b"
+    - "^BALANCE FORWARDED\\b"

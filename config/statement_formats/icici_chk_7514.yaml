@@ -1,0 +1,52 @@
+id: icici_chk_7514
+description: >
+  ICICI account (7514) CSV export with DEPOSITS/WITHDRAWALS columns.
+  Amount is computed as deposits - withdrawals (inflow positive, outflow negative).
+  Date formats are mixed (e.g., 1/4/23, 15-04-2023, 15-06-2023).
+
+file:
+  type: excel
+  header_row: 0
+  # delimiter/encoding ignored for excel
+
+columns:
+  date: "DATE"
+  description: "PARTICULARS"
+  credit: "DEPOSITS"
+  debit: "WITHDRAWALS"
+  balance: "BALANCE"
+
+amount_logic:
+  mode: credit_debit
+  credit_column: "DEPOSITS"
+  debit_column: "WITHDRAWALS"
+  credit_minus_debit: true       # amount = credit - debit
+  empty_as_zero: true
+
+parsing:
+  date:
+    # Your sample mixes these styles: 1/4/23, 7/4/23, 15-04-2023, 15-06-2023
+    # Loader should try formats in order until one works.
+    formats:
+      - "%d/%m/%Y"
+      - "%m/%d/%y"
+      - "%d/%m/%y"
+      - "%d-%m-%Y"
+      - "%d-%m-%y"
+    day_first_default: true      # used only if your loader uses dateutil fallback
+  number:
+    thousands_sep: ","
+    decimal_sep: "."
+    currency_symbols: []
+    parentheses_negative: true
+    strip_whitespace: true
+
+currency:
+  default: "INR"                 # change if needed (e.g., USD/EUR/etc.)
+
+row_rules:
+  skip_if_all_null: true
+  skip_if_description_matches:
+    - "^B/F$"
+    - "^B/F\\b"
+    - "^BALANCE FORWARDED\\b"

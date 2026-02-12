@@ -1,0 +1,30 @@
+# Map account_name -> statement format_id (YAML name without .yaml)
+# Used by the Staging UI to auto-select the correct parser.
+# Example:
+# Chase_Checking_2869: chase_checking_2869
+# Chase_CC_3309: chase_cc_3309
+mappings:
+  - account_name: Chase_Checking_2869
+    format_id: chase_checking_2869
+  - account_name: Chase_CC_3309
+    format_id: chase_cc_3309
+  - account_name: Chase_Savings_3972
+    format_id: chase_sav_3972
+  - account_name: ICICI_Checking_7514
+    format_id: icici_chk_7514
+  - account_name: HDFC_NRE_6219
+    format_id: hdfc_xls_common
+  - account_name: HDFC_NRO_6222
+    format_id: hdfc_xls_common
+  - account_name: Fidelity_BRKG_1570
+    format_id: fidelity_common
+  - account_name: Fidelity_ESIP_8201
+    format_id: fidelity_common
+  - account_name: Fidelity_Levi_ESPP_0585
+    format_id: fidelity_common
+  - account_name: Fidelity_ROTH_4085
+    format_id: fidelity_common
+  - account_name: HSA_LEVI_7648
+    format_id: hsa_levi_7648
+  - account_name: HSA_STANLEY_OPTUM_6771
+    format_id: hsa_stanley_optum_6771
